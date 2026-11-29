@@ -72,6 +72,82 @@ and 12 hero challenges (most of them in Spanish, including "Finish First Steps" 
 Each hero challenge gives +1 Courage shard once; a hidden find gives 10 rupees (finding things isn't learning, so no
 shards). The House of Skulltula is the wallet's second tab.
 
+## Farsi Path «راه فارسی» (new in v7.4)
+
+The Farsi bonus door now opens ONE simple path — **Alphabet → Words → Read → Listen & Speak** — with one big
+**Continue** button that says exactly what it opens (the next letter, a memory check, a look-alike family, a story, a
+words set or a listening game). Everything from before is still there: "More Farsi: Hyrule Field quests" opens the
+Farsi map, units, placement, songs and the old letters track. It is built for a heritage learner: he understands
+spoken Farsi from home, so everything is **audio first with a picture**, and English shows only when he taps "English?".
+
+- **Alphabet «الفبا» (the centerpiece):** 40 short lessons (about 5 minutes, 1–2 signs each) in the order of the current
+  Iranian first-grade book «فارسی اول دبستان» (آ, ب, ـَ, د, م, س, او, ت, ر, ن, ای, ز, ـِ with final ـه, ش, ی, ـُ, ک, و,
+  پ, گ, ف, خ, ق, ل, ج, و as "o", ه, چ, ژ, خوا, ـّ, ص, ذ, ع, ث, ح, ض, ط, غ, ظ). Each letter: its sound and Persian name
+  (be, pe, te, se, jim …), a keyword he knows from home with a picture, a funny shape story, the **letter train** (alone /
+  start / middle / end, how letters hold hands, the 7 stop letters ا د ذ ر ز ژ و), the dots game, **tracing** with a finger
+  or the mouse (right to left, in stroke order, forgiving; "Show me" animates it), tap the letter you hear, say it, build a
+  word from tiles, and read 3–5 decodable words that use only letters taught so far. Short and long vowels come at the
+  textbook's points; a **hidden vowels** unit moves him from marked to normal text; 10 **look-alike family** reviews
+  (ب پ ت ث · ج چ ح خ · د ذ · ر ز ژ · س ش · ص ض · ط ظ · ع غ · ف ق · ک گ); a **same-sound spelling** unit (ت/ط, س/ص/ث,
+  ز/ذ/ض/ظ, ه/ح, ق/غ); the **alphabet chart** fills in; an **alphabet map** with regions ends with the boss
+  **"Read the sign!"**; milestones "First word I can read!", "10 letters", "All 32 letters!" and "Write your nickname in
+  Farsi letters" (it uses the nickname typed on this laptop).
+- **Read:** 13 decodable mini-stories (marks fade: full marks → no zabar → none), tap any word to hear it, karaoke
+  highlighting while it's read, one question; then real-life texts: a kids' menu, a birthday card, a Nowruz card.
+- **Words:** 12 heritage themes (family, home, food with Persian dishes, body, animals, colors, numbers 1–20, greetings,
+  feelings, school, everyday verbs, Nowruz/Yalda), 192 words in the spoken Tehran form; hear → pick, see → say,
+  picture → spell (only with letters he can read), spaced repetition with short mixed reviews.
+- **Listen & Speak:** hear it and find it, "Do what I say" (TPR), 10 short dialogues with questions (🐢 slower, 🔁
+  replay), say the word, answer a question, 5 role-plays, and the daily **"Speak to family"** challenge.
+- **Speaking:** Chrome's Persian (fa-IR) speech recognition where it works; otherwise **record → listen back → compare
+  with the model**, with an optional grown-up check (PIN). It is never required ("Skip for now" is always there).
+- **Family voices:** Parent corner → Family voices → "Farsi Path: letters, keywords, words" lets you record any letter or
+  word; your recording plays instead of the computer voice.
+- **Kid screens talk to him** ("This is the first word you can read all by yourself!"); short teaching notes for you
+  sit behind a small "For grown-ups" line on the letter screens. Farsi inside English sentences is set in the Farsi
+  font, larger, and kept right-to-left; beginner reading text is at least 30 px with extra line height so the vowel
+  marks are clear. Hero Cards are reading text, so they use the written (book) form, like Read.
+
+**Fair treasure ("New letters = treasure. Repeats = practice."):** a lesson passes at 80% or more without help and
+graduates 🎓 (then it is locked; "Practice replays" in Settings unlocks it for practice with no treasure). Memory checks
+come back 1, 3 and 7 days later. Courage shards are paid ONCE (family wallet 1.2 `earnOnce`, so two laptops can't pay
+twice): +1 per letter lesson graduated, +2 per look-alike family (and a **Shahnameh Hero Card**: Rostam, Rakhsh,
+Simorgh, Zal, Kaveh, Fereydun, Sohrab, Siavash, Tahmineh, Arash — each with a 3-sentence story in easy Farsi with audio),
++1 per story's first pass, +1 per due review or memory check, +3 for the boss, +1 per words set, and +1 for the daily
+family talk (a grown-up confirms with the PIN; once a day). The family's daily cap still applies; extra shards are saved
+for the next day. The grown-up's summary (and Parent corner → This week) adds letters mastered (x/32), Farsi words,
+stories, reading level, speaking tries, family-talk days and the Farsi streak.
+
+**Which program each piece follows:** the letter order, vowel points and picture words follow the current Iranian
+Grade-1 book [1–3]; one sign at a time, taught explicitly, follows the National Reading Panel's systematic-phonics
+findings [7]; practice words and stories are decodable (only taught letters) [8]; shape stories follow embedded picture
+mnemonics [9]; memory checks at +1/+3/+7 days follow spacing research [10]; the hidden-vowels step follows research on
+Persian vowelled vs unvowelled reading [11–12]; audio first with home words and a family "speak to Maman or Baba"
+challenge follow heritage-language literacy practice [13] and US Persian heritage schools (short, fun lessons; points and
+streaks; family involvement) [4–6]. See-hear-say-trace combines [9] with the book's read-plus-write pairing; no source
+tests it directly.
+
+**Quality checks:** every Farsi line has audio (Piper fa_IR voice; 1,197 new lines). An independent reviewer checked
+every Farsi item: 1,488 strings in the alphabet and reading content (17 fixes: 3 spelling, 4 vowel marks, 6 translation,
+1 transliteration, 3 teaching tips) and 839 strings in words, listening, speaking and hero cards (3 fixes); all applied.
+`tests/fplint.mjs` checks Persian ی/ک only (never Arabic ي/ك), ZWNJ, decodability, Persian letter names and audio for
+every line. The bundled OFL font Vazirmatn makes letters join correctly; Farsi areas are right-to-left.
+
+**Research sources:**
+1. «فارسی اول دبستان», Ministry of Education (current edition), https://dl.mahdamoz.com/ketab/1/farsi.pdf
+2. Mahdamoz, lessons 1–15 sign list, https://mahdamoz.com (Grade 1 Farsi, part 2)
+3. Gama, Grade-1 Farsi lesson worksheets, https://staging-front-n3.gama.ir/papers/108770
+4. CAL Heritage Profiles: Khayam Persian School, https://www.cal.org/heritage/profiles/programs/KhayamPersianSchool.html
+5. Coalition of Heritage Language Schools: Iranian School of San Diego, https://heritagelanguageschools.org/coalition/article/273702
+6. Online Persian School, classes for kids, https://en.onlinepersianschool.com/best-online-persian-classes-for-kids-in-2025/
+7. Ehri et al. (2001), NRP systematic phonics meta-analysis, https://psycnet.apa.org/record/2002-18026-002
+8. Cheatham & Allor (2012), decodable text, https://link.springer.com/article/10.1007/s11145-011-9355-2
+9. Shmidman & Ehri (2010), embedded picture mnemonics for letters, https://www.tandfonline.com/doi/abs/10.1080/10888430903117492
+10. Carpenter et al. (2012), spacing and learning, https://link.springer.com/article/10.1007/s10648-012-9205-z
+11. Rahbari & Sénéchal (2010), learning to read and spell in Persian, https://pubmed.ncbi.nlm.nih.gov/20677856/
+12. Gholamain & Geva (1999), English and Persian reading in bilingual children, https://psycnet.apa.org/record/2000-07575-001
+13. Chevalier, Heritage Language Literacy: Theory and Practice, https://www.academia.edu/89213523/Heritage_Language_Literacy_Theory_and_Practice
+
 ## What it teaches
 - **Spanish** (new language, Latin American by default, Spain optional): 20 units, 904 words + 300 phrases,
   ACTFL Novice Mid → Novice High (California World Languages Standards). Grammar sequence: estar for feelings, hay,
