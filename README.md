@@ -1,14 +1,42 @@
 # Language Quest — a Spanish + Farsi adventure
 
-A calm, game-like learning app for a 9-year-old. Home shows ONE big door for today's language (the parent sets the week's
-mix; default alternate days) and a small "bonus" link to the other. Each door opens a Hyrule Field map with 20 places, and
-one big button starts a 15-20 minute daily quest, speaking first:
+A calm, game-like learning app for a 9-year-old. Home shows ONE big **Continue** button (today's next step: the parent sets
+the week's language mix; default Spanish every day + the Farsi bonus) and three big doors: **Spanish**, **Farsi** and **More**.
+Spanish opens its path (First Steps, then a Hyrule Field map with 20 places) where one button starts a 15-20 minute daily
+quest, speaking first:
 **mentor greeting → review (≤12, mic-first) → Kaepora's owl story → new words → Kokiri sword training (movement) →
 grammar / letters / writing → boss conversation → treasure chest + home mission**. If time runs out, the quest skips straight
 to the boss and the chest, so every session ends on a win. Parent information lives only in the Parent corner.
 
+## New in v7.5: Farsi with or without the alphabet, and a simpler screen everywhere
+- **Farsi = two clear paths.** The Farsi door shows one Continue and two cards:
+  - 🗣 **Speak & understand** (recommended, shown first) needs **no alphabet at all**: audio, pictures, an optional
+    Latin "Finglish" line (on by default; Parent corner → Settings) and English on request. Persian letters stay hidden
+    unless he taps **Show letters**. It is one ordered path of 84 short lessons made from the existing material: daily
+    phrases and greetings, the 12 spoken-word themes with pictures (6 words a lesson), "Do what I say" movement games,
+    the 10 dialogues (Play all / Slower, then a question), 5 role-plays and 5 "answer the question" talks (mic or
+    👍 "I said it"), the 13 stories read aloud with a picture for every sentence, two bosses that need no reading
+    (the Simorgh's riddles, the Nowruz party), and the daily "Speak to family" mission (PIN). Each lesson passed with 80%
+    without help graduates 🎓 and pays 1 shard once (a boss 3).
+  - ✍️ **Read & write** is the v7.4 alphabet path, content unchanged, shown as ONE ordered list: the 40 lessons with
+    tracing, each look-alike family (and its Shahnameh Hero Card) right after its letters, each decodable story after its
+    lesson, "Write your nickname" after the 10th letter, then the finale (same-sound spelling, hidden vowels, real-life
+    texts, the "Read the sign" boss).
+  - Continue opens the next Speak & understand lesson. Once he has started the alphabet, it mixes in ONE Read & write
+    step a day (after a Speak & understand lesson). Read & write is always one tap away. All progress is kept: the alphabet
+    progress is the Read & write path, and words learned count in both paths (Speak & understand also counts the
+    dialogues, stories and movement games he already passed).
+- **Family UI rules (the same in all 4 apps):** one top bar on every screen (← Back · title · ⏱ Today chip · wallet ·
+  ⚙ grown-ups); Home = Continue + 3 doors; every screen has one main button and at most 5 other tappable things (a
+  uniform list counts as one); short instruction lines (≤12 words); body text ≥20 px (Farsi reading ≥30 px); buttons
+  ≥48 px. Everything else moved, not removed: **More** is one list in labelled groups (Treasures, Spanish, Farsi, Play,
+  Grown-ups) and every feature is at most 2 taps from Home. Old screens and progress keys are unchanged.
+- **Learning time → tokens (family wallet 1.3):** the top bar shows the wallet's Today chip ("⏱ 23/60 min · 🪙 2").
+  Minutes count only on learning screens (lessons, practice, reviews, quizzes, games), never on Home, More, maps, the
+  Market or the Parent corner, and only while he is active (mic activity counts while he speaks).
+
 ## For Sina (parent quick start)
-1. **First visit to the Parent corner** (gear on the home screen): type 0000, then choose your own 4-digit PIN (this can't be skipped).
+1. **First visit to the Parent corner** (⚙ in the top bar): type 0000, then choose your own 4-digit PIN (this can't be skipped).
    A short setup follows:
    - **Allow the microphone** (one tap). Your son answers by talking; if the mic is ever blocked, he simply taps answers, and
      the fix is in Parent corner → Install & help → Microphone.
@@ -72,7 +100,7 @@ and 12 hero challenges (most of them in Spanish, including "Finish First Steps" 
 Each hero challenge gives +1 Courage shard once; a hidden find gives 10 rupees (finding things isn't learning, so no
 shards). The House of Skulltula is the wallet's second tab.
 
-## Farsi Path «راه فارسی» (new in v7.4)
+## Farsi: Read & write «راه فارسی» (v7.4; in v7.5 it is the Read & write path)
 
 The Farsi bonus door now opens ONE simple path — **Alphabet → Words → Read → Listen & Speak** — with one big
 **Continue** button that says exactly what it opens (the next letter, a memory check, a look-alike family, a story, a
@@ -185,7 +213,7 @@ verb ending, word order, spelling/accent, wrong word, listening, pronunciation) 
 stones and medallions) · "I can" map with 3 stars per unit · a certificate per level · weekly "show your family" task ·
 a parent report after every quest.
 
-## More to play (inside the map screen)
+## More to play (on the More screen)
 Rupee shop (the keeper speaks only the target language: he buys by saying "Quiero el escudo, por favor" / "separ ro mikhâm,
 lotfan"), Ocarina songbook (each unit's key phrase has its own original 5-8 note tune; play it on the keys, then sing the line to
 open the temple door), call-and-response chants with one gesture per line, the free-play ocarina (it recognizes, but never plays,
@@ -231,8 +259,9 @@ In a sandboxed preview frame (no storage) the app runs from memory and says "Pre
 ## Files
 `index.html`, `app.js`, `app.css`, `manifest.webmanifest`, `sw.js`, `icons/`, `fonts/` (OFL fonts from the kit),
 `kit/kitpack-1.bin`, `kit/kitpack-2.bin` + `kit/kitpack.json` (kit images), `audio/fa-1..4.mp3pack` + `audio/fa-index.json`
-(Farsi audio), `vocabpics/vocabpics_pack1-3.js` (painted vocabulary pictures), `README.md`, `source.zip` (full source, unit and
-story JSON, build script, tests, TTS/content tools, translation reviews). 30 files, every file at most 3.5 MB. The build also writes a separate light "preview" variant for the Meta artifact viewer
+(Farsi audio), `vocabpics/vocabpics_pack1-3.js` (painted vocabulary pictures), `fpath.js` (the Farsi paths, loaded after Home), `README.md`,
+`source.zip` (full source, unit and story JSON, `fpcontent/` = the reviewed Farsi Path content sources, build script, tests,
+TTS/content tools, translation reviews). 30 files, every file at most 3.5 MB. The build also writes a separate light "preview" variant for the Meta artifact viewer
 (static script-tag copies of a smaller kit pack and of the units 1-2 audio, fonts inlined); it is not part of this folder.
 
 ## Build from source
@@ -240,5 +269,8 @@ story JSON, build script, tests, TTS/content tools, translation reviews). 30 fil
 npm install esbuild react@18 react-dom@18 playwright-core @sparticuz/chromium @fontsource/noto-color-emoji
 node build.mjs                      # dist/ (GitHub Pages) + /tmp/lq/preview (artifact-viewer preview build)
 node tests/e2e.mjs dist shots/      # headless Chromium walkthrough at 1440x900 and 390x844, screenshots + results.json
+ONLY=v75 node tests/e2e.mjs dist shots/     # both Farsi paths, Spanish Continue, ≤2-tap reachability, Today chip, top-bar fit
+ONLY=uitour TAG=after node tests/e2e.mjs dist ui/   # screen tour: controls / words / text and button sizes per screen
+python3 tools/fp_content.py         # fpcontent/*.json → src/fpath/content.json (lints ی/ک, ZWNJ, required fields)
 python3 tools/build_audio.py --items items_fa.json --out audio/fa   # Farsi audio packs (Piper fa_IR-ganji-medium)
 ```
