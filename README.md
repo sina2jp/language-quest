@@ -8,6 +8,25 @@ quest, speaking first:
 grammar / letters / writing → boss conversation → treasure chest + home mission**. If time runs out, the quest skips straight
 to the boss and the chest, so every session ends on a win. Parent information lives only in the Parent corner.
 
+## New in v8: one focused 10-minute daily path (family modules: wallet 1.5.0 + sync 1.3.3)
+- **Home = Today · Review · Play**, nothing else, with the same top bar (today chip, tokens counter, ⚙ grown-ups).
+- **Today (10 min):** a story beat (Navi / Kaepora) → a warm-up (up to 3 due or missed words) → the lesson → a 4-of-5
+  check (3 hear→picture, 1 word in a new context, 1 “why is this right?”; a miss means a second look, then the check
+  again) → Done for today (“Tokens today”, Next up). Spanish by default: the First Steps lesson (3–4 new words with
+  pictures, listening, speaking, review), later the unit quest with its owl story and exactly one typed sentence.
+  **Farsi days** (default Tue, Thu, Sat; grown-ups corner → Settings): a short Spanish warm-up, then Farsi Speak &
+  understand. Farsi reading & writing stay off until the parent turns them on there. Resuming returns to the same step;
+  a new local day starts a fresh path (`langQuest.today.v1`, per player).
+- **Review:** due memory checks first, then missed words, one per screen. **Play:** Speed round with a Play / Watch
+  toggle (Watch is a demo that earns nothing and counts no time; play time counts only after Today is done).
+- **Tokens only:** tokens come from learning time (wallet 1.5). Shards, rupees, the Triforce, the Market, cosmetics and
+  Secret Treasures are gone from his screens; his old balances and tickets are never touched (wallet 1.5 converts them
+  once). Dropped from his screens (code kept behind flags in `src/flags.js`): More, the AI villager, home missions, power
+  and shop phrases, Hero Cards, songbook, ocarina, weekly challenge, I-can map, letters track, the Farsi menus.
+- Tests: `node tests/v8.mjs` (flows, migration from live v7.6 storage, tokens only), `ONLY=v8tour node tests/e2e.mjs`
+  (every kid screen at 1440 + 390: screenshots, controls table, crawl, dropped routes). Older suites run the dropped
+  v7.6 screens through the test-only switch `window.__LQ_LEGACY__`.
+
 ## New in v7.6: the Grown-up player (family modules 1.4: wallet 1.4.1 + sync 1.3.3)
 - **Two players per app: the kid (default) and Grown-up.** Parent corner → **Who's playing?** (the card at the top) holds
   the switch. On his laptop the switch to Grown-up needs the family PIN (or the app's own PIN when no family PIN is set);
