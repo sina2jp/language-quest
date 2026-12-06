@@ -8,6 +8,17 @@ quest, speaking first:
 grammar / letters / writing → boss conversation → treasure chest + home mission**. If time runs out, the quest skips straight
 to the boss and the chest, so every session ends on a win. Parent information lives only in the Parent corner.
 
+## New in v8.1: Spanish | Farsi — pick today's language on Home
+- A big two-option switch above Today (“Spanish | Farsi”, picture pills). It starts on today's scheduled language (Farsi on
+  the grown-ups corner's Farsi days, else Spanish); one tap switches today's path at once. The pick holds for the rest of
+  the local day; the next day starts on the schedule again.
+- Today, Review and Play follow the picked language: Review = that language's due and missed words; Play = the Speed round
+  with that language's words (Farsi: the words he learned, else the first Speak & understand lesson's words).
+- Each language keeps its own path for the day: a half-done Today resumes at its step when he switches back. A Today done
+  in either language counts as Today done (Play time counts after it). `langQuest.today.v1` keeps its v8 fields and adds
+  `chosen` (the picked language) and `byLang` (each language's path). The Grown-up player has the same switch (its own
+  `@gp` copy).
+
 ## New in v8: one focused 10-minute daily path (family modules: wallet 1.5.0 + sync 1.3.3)
 - **Home = Today · Review · Play**, nothing else, with the same top bar (today chip, tokens counter, ⚙ grown-ups).
 - **Today (10 min):** a story beat (Navi / Kaepora) → a warm-up (up to 3 due or missed words) → the lesson → a 4-of-5
