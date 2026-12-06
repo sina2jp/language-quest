@@ -8,6 +8,25 @@ quest, speaking first:
 grammar / letters / writing → boss conversation → treasure chest + home mission**. If time runs out, the quest skips straight
 to the boss and the chest, so every session ends on a win. Parent information lives only in the Parent corner.
 
+## New in v7.6: the Grown-up player (family modules 1.4: wallet 1.4.1 + sync 1.3.3)
+- **Two players per app: the kid (default) and Grown-up.** Parent corner → **Who's playing?** (the card at the top) holds
+  the switch. On his laptop the switch to Grown-up needs the family PIN (or the app's own PIN when no family PIN is set);
+  back to him is one tap, and after 30 idle minutes his laptop returns to him by itself. A **👤 Grown-up** badge replaces
+  the Today chip and the wallet counter while the grown-up plays (tap: the grown-up's stats and "Back to …").
+- **A grown-up device** (Family Sync role grownup) opens as Grown-up; his run is **view-only** there ("Viewing …'s run ·
+  view only": nothing saved, nothing earned, no time counted).
+- **Separate runs.** The grown-up keeps its own copy of `langQuest.state`, `langQuest.once` and `langQuest.oncePending`
+  (`<key>@gp`, this device only, never synced); his keys are never touched or migrated. Shared: the PIN, the look, the AI
+  key, switch, cap, model and meter, the backup reminder, the family voice recordings (IndexedDB `langQuest.voices`; the
+  grown-up's own speaking clip is `clip:latest@gp`), `hyruleKit.skin`, `hyruleKit.audio` and every `familyApps.*` key.
+  All app storage goes through `src/player.js`.
+- **No rewards for the grown-up**: no shards, rupees, tokens, chests, tickets or Market purchases, nothing in his time,
+  tokens, mastery, graduation, Secret Treasures or Hub reports. The grown-up sees its own time today, lessons done and
+  mastery (Who's playing? card and the module's stats sheet).
+- **Everything open**: first visit asks "Start at: Beginner / Middle / Advanced" (or the placement test); every First
+  Steps step opens with ⚡ Test out, any Spanish or Farsi place opens from the map, and both Farsi paths open every node.
+- Backup/import is per player (the grown-up's file holds only its `@gp` keys). Tests: `node tests/grownup.mjs`.
+
 ## New in v7.5: Farsi with or without the alphabet, and a simpler screen everywhere
 - **Farsi = two clear paths.** The Farsi door shows one Continue and two cards:
   - 🗣 **Speak & understand** (recommended, shown first) needs **no alphabet at all**: audio, pictures, an optional
@@ -261,7 +280,7 @@ In a sandboxed preview frame (no storage) the app runs from memory and says "Pre
 `kit/kitpack-1.bin`, `kit/kitpack-2.bin` + `kit/kitpack.json` (kit images), `audio/fa-1..4.mp3pack` + `audio/fa-index.json`
 (Farsi audio), `vocabpics/vocabpics_pack1-3.js` (painted vocabulary pictures), `fpath.js` (the Farsi paths, loaded after Home), `README.md`,
 `source.zip` (full source, unit and story JSON, `fpcontent/` = the reviewed Farsi Path content sources, build script, tests,
-TTS/content tools, translation reviews). 30 files, every file at most 3.5 MB. The build also writes a separate light "preview" variant for the Meta artifact viewer
+TTS/content tools, translation reviews). 30 files, every file at most 3,400,000 bytes (v7.6: the kit and audio packs are split at 2,500,000 raw bytes). The build also writes a separate light "preview" variant for the Meta artifact viewer
 (static script-tag copies of a smaller kit pack and of the units 1-2 audio, fonts inlined); it is not part of this folder.
 
 ## Build from source
